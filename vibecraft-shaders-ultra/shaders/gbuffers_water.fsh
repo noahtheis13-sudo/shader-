@@ -64,7 +64,7 @@ void main() {
     float dayFactor = clamp(sunPosition.y / 15.0 + 0.5, 0.0, 1.0);
     vec3 skyRefl = mix(vec3(0.05, 0.07, 0.12), vec3(0.45, 0.6, 0.85), dayFactor);
 
-    // Tiefen-basierte Wasserfarbe: flach = hell/türkis, tief = dunkelblau
+    // Tiefen-basierte Wasserfarbe: flach = hell/trkis, tief = dunkelblau
     float dist = length(viewPos);
     float sceneDepth = linearizeDepth(texture(depthtex0, texCoord).r, 0.05, 512.0);
     float waterDepth = clamp(sceneDepth - dist, 0.0, 8.0);
@@ -99,17 +99,17 @@ void main() {
     float fogF = 1.0 - exp(-dist * 0.02 * (1.0 + rainStrength));
     col = mix(col, fogColor, clamp(fogF, 0.0, 1.0));
 
-    // Küsten-Schaum: wo die Wassertiefe auf die Szenentiefe trifft
+    // Ksten-Schaum: wo die Wassertiefe auf die Szenentiefe trifft
     float shore = smoothstep(0.7, 0.0, abs(sceneDepth - dist));
     float foamNoise = texture(noisetex, worldPos.xz * 0.8 + frameTime * 0.12).r;
     col = mix(col, vec3(0.9, 0.95, 1.0), shore * (0.4 + 0.6 * foamNoise) * 0.7);
 
-    // Unterwasser-Tönung
+    // Unterwasser-Tnung
     if (isEyeInWater != 0) {
         col = mix(col, vec3(0.01, 0.1, 0.16), 0.3);
     }
 
-    // Regentropfen-Ringe auf der Wasseroberfläche
+    // Regentropfen-Ringe auf der Wasseroberflche
     if (rainStrength > 0.01) {
         vec2 cell = floor(worldPos.xz * 3.0);
         float h = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);

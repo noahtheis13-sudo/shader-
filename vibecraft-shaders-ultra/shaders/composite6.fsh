@@ -12,7 +12,7 @@ out vec4 outScene; // colortex0
 
 void main() {
     vec3 scene = texture(colortex2, texCoord).rgb;
-    // Bloom-Dirt: leichte ungleichmäßige Struktur statt klinisch sauberem Glow
+    // Bloom-Dirt: leichte ungleichmige Struktur statt klinisch sauberem Glow
     float dirt = 0.75 + 0.5 * texture(noisetex, texCoord * 3.0 + frameTime * 0.01).r;
     vec3 bloom = texture(colortex6, texCoord).rgb * dirt;
     vec3 bloomWide = texture(colortex5, texCoord).rgb * dirt;

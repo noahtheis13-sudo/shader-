@@ -41,7 +41,7 @@ float shadowPCSS(vec4 sp, float bias) {
     if (blockers < 0.5) return 1.0;
     float avgBlocker = blockerSum / blockers;
 
-    // 2) Penumbra aus Distanz zwischen Empfänger und Blocker
+    // 2) Penumbra aus Distanz zwischen Empfnger und Blocker
     float penumbra = clamp((proj.z - avgBlocker) * 300.0, 1.0, 6.0);
 
     // 3) PCF mit variabler Filterbreite
@@ -58,7 +58,7 @@ void main() {
     vec3 V = normalize(-(gbufferModelView * vec4(worldPos, 1.0)).xyz);
     float dist = length((gbufferModelView * vec4(worldPos, 1.0)).xyz);
 
-    // Parallax Occlusion Mapping (nur für opake Flächen; Height aus Luminanz)
+    // Parallax Occlusion Mapping (nur fr opake Flchen; Height aus Luminanz)
     vec2 pomUV = texCoord;
     vec4 texBase = texture(gtexture, texCoord);
     if (false) {
@@ -82,7 +82,7 @@ void main() {
     if (tex.a < alphaTestRef) discard;
 
     vec3 N = normalize(viewNormal);
-    // Detail-Normale aus Noise (günstige Oberflächenstruktur)
+    // Detail-Normale aus Noise (gnstige Oberflchenstruktur)
     vec3 detail = texture(noisetex, worldPos.xz * 0.5 + worldPos.y * 0.25).rgb * 2.0 - 1.0;
     N = normalize(N + detail * 0.08);
     vec3 sunView = normalize(mat3(gbufferModelView) * sunPosition);
@@ -130,7 +130,7 @@ void main() {
     float specPow = mix(32.0, 512.0, 1.0 - roughness);
     float spec = pow(max(dot(N, H), 0.0), specPow) * (1.0 - roughness) * shadow * dayFactor;
 
-    // Pfützen spiegeln den Himmel ( Fresnel-artig )
+    // Pftzen spiegeln den Himmel ( Fresnel-artig )
     vec3 skyRefl = mix(vec3(0.05, 0.07, 0.12), vec3(0.45, 0.6, 0.85), dayFactor);
     float puddleRefl = puddle * pow(1.0 - max(dot(N, V), 0.0), 3.0);
 
@@ -144,7 +144,7 @@ void main() {
     vec3 fogCol = mix(fogColor, fogColor * 0.6, rainStrength);
     col = mix(col, fogCol, clamp(fogF, 0.0, 1.0));
 
-    // Unterwasser: Caustics + bläuliche Tönung
+    // Unterwasser: Caustics + bluliche Tnung
     if (isEyeInWater != 0) {
         vec2 cauv = worldPos.xz * 0.35 + frameTime * vec2(0.06, 0.045);
         float caustic = pow(texture(noisetex, cauv).r + texture(noisetex, cauv * 1.7 + frameTime * 0.08).r, 2.0);

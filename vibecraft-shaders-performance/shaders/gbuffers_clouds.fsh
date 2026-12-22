@@ -30,7 +30,7 @@ void main() {
     float n = cloudNoise(cloudUV);
     float cover = smoothstep(0.55 - rainStrength * 0.15, 0.75 - rainStrength * 0.15, n);
 
-    // Cirrus: hohe, dünne Schleierwolken als zweite Schicht
+    // Cirrus: hohe, dnne Schleierwolken als zweite Schicht
     vec2 cirrusUV = dir.xz * t * 0.0006 + frameTime * vec2(0.008, 0.005);
     float cirrus = smoothstep(0.6, 0.9, cloudNoise(cirrusUV)) * smoothstep(0.02, 0.15, dir.y);
     cover = max(cover, cirrus * 0.4);

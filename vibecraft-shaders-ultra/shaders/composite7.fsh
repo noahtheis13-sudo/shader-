@@ -13,7 +13,7 @@ uniform mat4 gbufferPreviousModelView;
 uniform vec2 texelSize;
 
 out vec4 outBlur; // colortex2: TAA + Motion Blur
-out vec4 outPrev; // colortex7: neue Akkumulation für den nächsten Frame
+out vec4 outPrev; // colortex7: neue Akkumulation fr den nchsten Frame
 
 float linearizeDepth(float d, float near, float far) {
     return near * far / (far - d * (far - near));

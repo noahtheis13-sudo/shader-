@@ -30,7 +30,7 @@ float hash12(vec2 p) {
     return fract((p3.x + p3.y) * p3.z);
 }
 
-// 4x4 Bayer-Matrix für ordered Dithering (reduziert Banding)
+// 4x4 Bayer-Matrix fr ordered Dithering (reduziert Banding)
 float bayer4(vec2 px) {
     int x = int(mod(px.x, 4.0));
     int y = int(mod(px.y, 4.0));
@@ -116,7 +116,7 @@ void main() {
         }
     }
 
-    // CAS-Schärfung: leichter Kontrast-Sharpen über 4-Nachbarn
+    // CAS-Schrfung: leichter Kontrast-Sharpen ber 4-Nachbarn
     vec3 nb = texture(colortex2, uv + vec2(0.0, texelSize.y)).rgb
             + texture(colortex2, uv - vec2(0.0, texelSize.y)).rgb
             + texture(colortex2, uv + vec2(texelSize.x, 0.0)).rgb

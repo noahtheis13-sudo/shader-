@@ -26,7 +26,7 @@ void main() {
     lmCoord = vaUV2.xy;
     viewNormal = mat3(modelViewMatrix) * vaNormal;
 
-    // Sanfte Oberflächenwellen direkt im Vertex
+    // Sanfte Oberflchenwellen direkt im Vertex
     vec3 wp0 = vaPosition;
     wp0.y += sin(frameTime * 1.5 + vaPosition.x * 0.3 + vaPosition.z * 0.35) * 0.03
             + sin(frameTime * 2.3 + vaPosition.z * 0.5) * 0.015;

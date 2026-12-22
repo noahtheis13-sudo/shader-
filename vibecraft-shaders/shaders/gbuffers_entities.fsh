@@ -47,7 +47,7 @@ void main() {
     vec3 torch = vec3(1.0, 0.62, 0.3) * pow(lmCoord.y, 3.0) * 1.1 * flicker;
     vec3 col = tex.rgb * (ambient + sunCol * ndotl * shadow + torch);
 
-    // Rim-Light: Kanten leicht aufhellen für plastischeren Look (V = Blickrichtung in View-Space)
+    // Rim-Light: Kanten leicht aufhellen fr plastischeren Look (V = Blickrichtung in View-Space)
     vec3 V = vec3(0.0, 0.0, 1.0);
     float rim = pow(1.0 - abs(dot(N, V)), 3.0);
     col += vec3(0.4, 0.45, 0.55) * rim * (0.3 + 0.7 * lmCoord.x) * dayFactor;

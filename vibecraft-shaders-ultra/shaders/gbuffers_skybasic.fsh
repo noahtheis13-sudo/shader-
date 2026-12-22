@@ -70,7 +70,7 @@ void main() {
         float star = hash13(cell);
         if (star > 0.992) {
             float twinkle = 0.6 + 0.4 * sin(frameTime * 3.0 + star * 100.0);
-            // Farbvariation: weiß/blau bis warm
+            // Farbvariation: wei/blau bis warm
             vec3 starTint = mix(vec3(0.75, 0.85, 1.0), vec3(1.0, 0.9, 0.7), hash13(cell + 1.7));
             col += starTint * twinkle * nightFactor * smoothstep(0.0, 0.15, dir.y);
         }
@@ -85,13 +85,13 @@ void main() {
         col += vec3(0.9, 0.95, 1.0) * trail * nightFactor * 1.8;
     }
 
-    // Milchstraße: schwaches Sternenband in der Nacht
+    // Milchstrae: schwaches Sternenband in der Nacht
     if (nightFactor > 0.05 && dir.y > 0.0) {
         float mw = texture(noisetex, dir.xz / (dir.y + 0.35) * 0.4 + frameTime * 0.002).r;
         col += vec3(0.5, 0.6, 0.85) * mw * 0.06 * nightFactor * smoothstep(0.0, 0.25, dir.y);
     }
 
-    // Aurora Borealis: tanzende grüne/violette Bänder
+    // Aurora Borealis: tanzende grne/violette Bnder
     if (nightFactor > 0.4 && dir.y > 0.05) {
         vec2 auv = vec2(dir.x * 2.0 + frameTime * 0.05, dir.y * 4.0 - frameTime * 0.02);
         float band = texture(noisetex, auv).r;
@@ -100,7 +100,7 @@ void main() {
         col += auroraCol * curtain * nightFactor * 0.35;
     }
 
-    // Regenbogen: farbige Bögen um den Antisolarpunkt (~40-42 Grad), bei Regen + tiefem Sonnenstand
+    // Regenbogen: farbige Bgen um den Antisolarpunkt (~40-42 Grad), bei Regen + tiefem Sonnenstand
     if (rainStrength > 0.1 && sunPosition.y > 0.02 && sunPosition.y < 0.5 && dir.y > 0.0) {
         float cosA = dot(dir, normalize(-sunPosition));
         float w = 0.004;
@@ -109,7 +109,7 @@ void main() {
         float blue  = smoothstep(0.766 - w, 0.766, cosA) * (1.0 - smoothstep(0.766, 0.766 + w, cosA));
         col += vec3(red, green, blue) * rainStrength * 0.5;
 
-        // Sekundärer (doppelter) Regenbogen bei ~51 Grad, schwächer und farbgespiegelt
+        // Sekundrer (doppelter) Regenbogen bei ~51 Grad, schwcher und farbgespiegelt
         float cosB = cosA;
         float w2 = 0.006;
         float r2 = smoothstep(0.698 - w2, 0.698, cosB) * (1.0 - smoothstep(0.698, 0.698 + w2, cosB));

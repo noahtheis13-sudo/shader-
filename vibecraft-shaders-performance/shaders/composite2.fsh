@@ -66,13 +66,13 @@ void main() {
 
     vec3 fogTint = mix(fogColor * 0.7, vec3(1.0, 0.9, 0.7), dayFactor);
     if (isEyeInWater != 0) {
-        // Unterwasser: Godrays werden blau-grün und dichter
+        // Unterwasser: Godrays werden blau-grn und dichter
         fogTint = mix(fogTint, vec3(0.04, 0.22, 0.3), 0.8);
         godray *= 1.6;
     }
     vec3 lit = scene * ao + fogTint * godray;
 
-    // Höhennebel: dichter am Boden, leicht animiert durch Noise
+    // Hhennebel: dichter am Boden, leicht animiert durch Noise
     float heightFog = clamp(1.0 - worldPos.y / 80.0, 0.0, 1.0);
     float fogNoise = texture(noisetex, worldPos.xz * 0.01 + frameTime * 0.01).r;
     lit = mix(lit, fogColor * (0.7 + 0.3 * dayFactor), heightFog * (0.22 + 0.16 * fogNoise) * (1.0 - rainStrength * 0.5));
